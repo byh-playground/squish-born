@@ -17,6 +17,7 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '26'
+          check-latest: true
           cache: npm
       - run: npm ci
       # npm run check runs scripts/pwa.mjs --check, which redraws the PWA icons with Playwright Chromium.
@@ -77,6 +78,7 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '26'
+          check-latest: true
           cache: npm
       - run: npm ci
       - name: Install official Playwright Chromium and media tools
@@ -119,6 +121,7 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '26'
+          check-latest: true
       - name: Download candidate gameplay evidence
         id: gameplay
         if: always()
