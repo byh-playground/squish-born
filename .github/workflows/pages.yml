@@ -13,10 +13,10 @@ jobs:
   verify:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: '22'
+          node-version: '26'
           cache: npm
       - run: npm ci
       # npm run check runs scripts/pwa.mjs --check, which redraws the PWA icons with Playwright Chromium.
@@ -73,10 +73,10 @@ jobs:
     # Mobile's 360-second watchdog gets setup and artifact-cleanup margin.
     timeout-minutes: ${{ matrix.scenario.id == 'mobile' && 9 || 5 }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: '22'
+          node-version: '26'
           cache: npm
       - run: npm ci
       - name: Install official Playwright Chromium and media tools
@@ -115,10 +115,10 @@ jobs:
     needs: [browser]
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: '22'
+          node-version: '26'
       - name: Download candidate gameplay evidence
         id: gameplay
         if: always()
